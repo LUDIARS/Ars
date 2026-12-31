@@ -198,9 +198,20 @@ npm run serve:web
 #### 開発 (ホットリロード)
 
 ```bash
-# プロジェクトルート (ars/) で実行 — env 設定後、Vite + Axum を同時起動
+# プロジェクトルート (ars/) で実行 — .env があれば読み、Vite + Axum を同時起動
 npm run dev
 ```
+
+`.env` は無くても既定値で起動します。変えたいときだけ、プロジェクトルートの `.env` か環境変数で指定します。
+
+| 変数 | 既定値 | 用途 |
+|------|--------|------|
+| `ARS_AXUM_ADDR` | `0.0.0.0:5173` | Axum の待ち受け |
+| `ARS_PROJECT_DIR` | 起動したフォルダ | `ars-projects/` を置く場所 |
+| `ARS_FRONTEND_PORT` | `5174` | Vite のポート |
+| `ARS_BACKEND_URL` | `http://localhost:5173` | Vite から中継する先 |
+| `VITE_ALLOWED_HOSTS` | (空) | Vite に許すホスト名 (カンマ区切り) |
+| `CERNERE_URL` | `http://localhost:8080` | Cernere の接続先 |
 
 #### Docker
 
@@ -218,7 +229,7 @@ docker compose up -d --build      # ローカルビルド (2段: Vite → Cargo)
 | `npm run build` | フロントエンドビルド (Vite → `dist/`) |
 | `npm run build:web-server` | バックエンドビルド (Cargo → `ars-web-server` バイナリ) |
 | `npm run serve:web` | ビルド済みバックエンドを起動 (`dist/` を配信) |
-| `npm run dev` | env 設定 + Vite + Axum を同時起動 (プロジェクトルートから実行) |
+| `npm run dev` | `.env` があれば読み、Vite + Axum を同時起動 (プロジェクトルートから実行) |
 | `npm run dev:server` | バックエンド開発のみ (cargo watch + ホットリロード) |
 
 ## 開発ツール
